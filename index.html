@@ -2,183 +2,472 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#245b45">
+
 <title>My Money Tracker</title>
+
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+
 <style>
-body{font-family:Arial,sans-serif;max-width:500px;margin:20px auto;padding:15px;background:#f5f5f5;color:#222}
-h2{margin-bottom:5px}
-.card{background:white;padding:16px;margin:12px 0;border-radius:10px}
-input,select,button{box-sizing:border-box;width:100%;padding:12px;margin:6px 0;border:1px solid #ddd;border-radius:7px;font-size:16px}
-button{background:#245b45;color:white;border:0;cursor:pointer}
-.small{font-size:13px;color:#666}
-.item{padding:10px 0;border-bottom:1px solid #eee}
-.amount{font-weight:bold}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  max-width: 500px;
+  margin: 20px auto;
+  padding: 15px;
+  background: #f5f5f5;
+  color: #222;
+}
+
+h2 { margin-bottom: 5px; }
+
+.card {
+  background: white;
+  padding: 16px;
+  margin: 12px 0;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,.04);
+}
+
+input, select, button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  margin: 6px 0;
+  border: 1px solid #ddd;
+  border-radius: 7px;
+  font-size: 16px;
+}
+
+button {
+  background: #245b45;
+  color: white;
+  border: 0;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:active {
+  opacity: .8;
+}
+
+.small {
+  font-size: 13px;
+  color: #666;
+}
+
+.item {
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.amount {
+  font-weight: bold;
+}
+
+.summary {
+  background: #245b45;
+  color: white;
+}
+
+.summary .small {
+  color: #e0eee6;
+}
+
+.danger {
+  background: #a33;
+}
+
+.progress {
+  height: 8px;
+  background: #eee;
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 8px 0;
+}
+
+.progress-bar {
+  height: 100%;
+  background: #245b45;
+}
+
+.install-btn {
+  background: #e8f2ec;
+  color: #245b45;
+  border: 1px solid #245b45;
+}
+
+footer {
+  text-align: center;
+  color: #888;
+  font-size: 12px;
+  padding: 15px;
+}
 </style>
 </head>
+
 <body>
-<h2>My Money Tracker</h2>
+
+<h2>My Money Tracker 💰</h2>
 <p class="small">Your personal budget in Philippine pesos</p>
 
-<div class="card">
-<h3>Monthly Overview</h3>
-<p>Monthly income: <b>₱20,000</b></p>
-<p>Total spent: <b id="spent">₱0</b></p>
-<p>Money remaining: <b id="remaining">₱20,000</b></p>
+<div class="card summary">
+  <h3>Monthly Overview</h3>
+  <p>Monthly income: <b>₱20,000</b></p>
+  <p>Total spent: <b id="spent">₱0</b></p>
+  <p>Money remaining: <b id="remaining">₱20,000</b></p>
 </div>
 
 <div class="card">
-<h3>Add Expense</h3>
-<input id="amount" type="number" min="0.01" step="0.01" placeholder="Amount (₱)">
-<select id="category">
-<option>Food</option>
-<option>Transportation</option>
-<option>Online shopping</option>
-<option>Family support</option>
-<option>Personal needs / bills</option>
-<option>Savings</option>
-<option>Emergency</option>
-</select>
-<input id="note" placeholder="What did you spend on?">
-<input id="date" type="date">
-<select id="payday">
-<option>15th payday</option>
-<option>30th payday</option>
-</select>
-<button onclick="addExpense()">Save Expense</button>
+  <h3>Add Expense</h3>
+
+  <input id="amount" type="number" min="0.01"
+    step="0.01" placeholder="Amount (₱)">
+
+  <select id="category">
+    <option>Food</option>
+    <option>Transportation</option>
+    <option>Online shopping</option>
+    <option>Family support</option>
+    <option>Personal needs / bills</option>
+    <option>Savings</option>
+    <option>Emergency</option>
+  </select>
+
+  <input id="note" placeholder="What did you spend on?">
+  <input id="date" type="date">
+
+  <select id="payday">
+    <option>15th payday</option>
+    <option>30th payday</option>
+  </select>
+
+  <button onclick="addExpense()">+ Save Expense</button>
 </div>
 
 <div class="card">
-<h3>Monthly Budget</h3>
-<div id="budgets"></div>
+  <h3>Monthly Budget</h3>
+  <div id="budgets"></div>
 </div>
 
 <div class="card">
-<h3>Payday Tracker</h3>
-<p>15th payday: ₱10,000</p>
-<p>30th payday: ₱10,000</p>
-<p class="small">Monthly income: ₱20,000</p>
+  <h3>Payday Tracker</h3>
+  <p>15th payday: ₱10,000</p>
+  <p>30th payday: ₱10,000</p>
+  <p class="small">Monthly income: ₱20,000</p>
 </div>
 
 <div class="card">
-<h3>Expense History</h3>
-<div id="history"></div>
+  <h3>Expense History</h3>
+  <div id="history"></div>
 </div>
 
 <div class="card">
-<h3>Backup</h3>
-<button onclick="backup()">Download My Records</button>
-<button onclick="clearAll()" style="background:#a33">Delete All Records</button>
-<p class="small">Keep a backup before clearing browser data or changing phones.</p>
+  <h3>Backup & Export</h3>
+  <button onclick="backup()">Download My Records (JSON)</button>
+  <button onclick="exportCSV()">Export to Excel (CSV)</button>
+  <button class="danger" onclick="clearAll()">Delete All Records</button>
+  <p class="small">
+    Keep a backup before clearing browser data or changing phones.
+  </p>
 </div>
+
+<div class="card">
+  <h3>Install My App 📱</h3>
+  <button id="installButton" class="install-btn"
+    onclick="installApp()" hidden>
+    Install My Money Tracker
+  </button>
+  <p id="installStatus" class="small">
+    You can add this website to your phone's home screen.
+  </p>
+</div>
+
+<footer>
+  My Money Tracker · Personal Finance
+</footer>
 
 <script>
 const income = 20000;
+
 const limits = {
- "Food":5000,
- "Transportation":2000,
- "Online shopping":1000,
- "Family support":4000,
- "Personal needs / bills":2000,
- "Savings":4000,
- "Emergency":2000
+  "Food": 5000,
+  "Transportation": 2000,
+  "Online shopping": 1000,
+  "Family support": 4000,
+  "Personal needs / bills": 2000,
+  "Savings": 4000,
+  "Emergency": 2000
 };
 
 let expenses = [];
+
 try {
- expenses = JSON.parse(localStorage.getItem("myMoneyExpenses") || "[]");
- if (!Array.isArray(expenses)) expenses = [];
-} catch(e) { expenses = []; }
+  expenses = JSON.parse(
+    localStorage.getItem("myMoneyExpenses") || "[]"
+  );
+
+  if (!Array.isArray(expenses)) expenses = [];
+} catch (e) {
+  expenses = [];
+}
 
 function money(n) {
- return "₱" + n.toLocaleString("en-PH",{maximumFractionDigits:2});
+  return "₱" + Number(n).toLocaleString("en-PH", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
 }
 
 function save() {
- localStorage.setItem("myMoneyExpenses",JSON.stringify(expenses));
- render();
+  localStorage.setItem(
+    "myMoneyExpenses",
+    JSON.stringify(expenses)
+  );
+  render();
+}
+
+function currentMonth() {
+  const now = new Date();
+  return now.getFullYear() + "-" +
+    String(now.getMonth() + 1).padStart(2, "0");
 }
 
 function addExpense() {
- const amount = Number(document.getElementById("amount").value);
- const category = document.getElementById("category").value;
- const note = document.getElementById("note").value.trim();
- const date = document.getElementById("date").value;
- const payday = document.getElementById("payday").value;
+  const amount = Number(
+    document.getElementById("amount").value
+  );
 
- if (!Number.isFinite(amount) || amount <= 0 || !date) {
-  alert("Enter a valid amount and date.");
-  return;
- }
+  const category =
+    document.getElementById("category").value;
 
- expenses.push({
-  id:Date.now(),
-  amount,category,
-  note:note || category,
-  date,payday
- });
+  const note =
+    document.getElementById("note").value.trim();
 
- save();
- document.getElementById("amount").value="";
- document.getElementById("note").value="";
+  const date =
+    document.getElementById("date").value;
+
+  const payday =
+    document.getElementById("payday").value;
+
+  if (!Number.isFinite(amount) || amount <= 0 || !date) {
+    alert("Enter a valid amount and date.");
+    return;
+  }
+
+  expenses.push({
+    id: Date.now(),
+    amount,
+    category,
+    note: note || category,
+    date,
+    payday
+  });
+
+  save();
+
+  document.getElementById("amount").value = "";
+  document.getElementById("note").value = "";
 }
 
 function render() {
- const month = new Date().toISOString().slice(0,7);
- const current = expenses.filter(e=>e.date.startsWith(month));
- const total = current.reduce((s,e)=>s+e.amount,0);
+  const month = currentMonth();
 
- document.getElementById("spent").textContent=money(total);
- document.getElementById("remaining").textContent=money(income-total);
+  const current = expenses.filter(e =>
+    typeof e.date === "string" &&
+    e.date.startsWith(month)
+  );
 
- document.getElementById("budgets").innerHTML=
- Object.entries(limits).map(([name,limit])=>{
-  const used=current.filter(e=>e.category===name)
-   .reduce((s,e)=>s+e.amount,0);
-  return `<div class="item">
-  ${name}<br>
-  <b>${money(used)} / ${money(limit)}</b>
-  <div class="small">${used>limit?"Over budget":"Remaining: "+money(limit-used)}</div>
-  </div>`;
- }).join("");
+  const total = current.reduce(
+    (sum, e) => sum + Number(e.amount), 0
+  );
 
- document.getElementById("history").innerHTML =
- current.length ? current.slice().reverse().map(e=>`
- <div class="item">
- <b>${e.note}</b><br>
- <span class="small">${e.date} · ${e.category} · ${e.payday}</span>
- <p class="amount">${money(e.amount)}</p>
- <button onclick="removeExpense(${e.id})">Delete</button>
- </div>`).join("") : "No expenses recorded this month.";
+  document.getElementById("spent").textContent =
+    money(total);
+
+  document.getElementById("remaining").textContent =
+    money(income - total);
+
+  document.getElementById("budgets").innerHTML =
+    Object.entries(limits).map(([name, limit]) => {
+      const used = current
+        .filter(e => e.category === name)
+        .reduce((sum, e) => sum + Number(e.amount), 0);
+
+      const percent = Math.min(
+        100, (used / limit) * 100
+      );
+
+      return `
+        <div class="item">
+          <b>${escapeHTML(name)}</b><br>
+          ${money(used)} / ${money(limit)}
+          <div class="progress">
+            <div class="progress-bar"
+              style="width:${percent}%"></div>
+          </div>
+          <div class="small">
+            ${used > limit
+              ? "Over budget by " + money(used-limit)
+              : "Remaining: " + money(limit-used)}
+          </div>
+        </div>
+      `;
+    }).join("");
+
+  document.getElementById("history").innerHTML =
+    current.length
+      ? current.slice().sort((a,b) =>
+          b.date.localeCompare(a.date) || b.id-a.id
+        ).map(e => `
+          <div class="item">
+            <b>${escapeHTML(e.note || e.category)}</b><br>
+            <span class="small">
+              ${escapeHTML(e.date)} ·
+              ${escapeHTML(e.category)} ·
+              ${escapeHTML(e.payday || "")}
+            </span>
+            <p class="amount">${money(e.amount)}</p>
+            <button class="danger"
+              onclick="removeExpense(${Number(e.id)})">
+              Delete
+            </button>
+          </div>
+        `).join("")
+      : "No expenses recorded this month.";
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, c => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[c]);
 }
 
 function removeExpense(id) {
- if(confirm("Delete this expense?")) {
-  expenses=expenses.filter(e=>e.id!==id);
-  save();
- }
+  if (confirm("Delete this expense?")) {
+    expenses = expenses.filter(e => e.id !== id);
+    save();
+  }
 }
 
 function backup() {
- const blob=new Blob([JSON.stringify(expenses,null,2)],
-  {type:"application/json"});
- const a=document.createElement("a");
- a.href=URL.createObjectURL(blob);
- a.download="my-money-backup.json";
- a.click();
- URL.revokeObjectURL(a.href);
+  downloadFile(
+    JSON.stringify(expenses, null, 2),
+    "my-money-backup.json",
+    "application/json"
+  );
+}
+
+function exportCSV() {
+  const rows = [
+    ["Date", "Category", "Description", "Payday", "Amount (PHP)"]
+  ];
+
+  expenses.forEach(e => {
+    rows.push([
+      e.date,
+      e.category,
+      e.note,
+      e.payday,
+      Number(e.amount).toFixed(2)
+    ]);
+  });
+
+  const csv = rows.map(row =>
+    row.map(value =>
+      '"' + String(value ?? "").replace(/"/g, '""') + '"'
+    ).join(",")
+  ).join("\r\n");
+
+  downloadFile(
+    "\uFEFF" + csv,
+    "my-money-expenses.csv",
+    "text/csv;charset=utf-8"
+  );
+}
+
+function downloadFile(content, filename, type) {
+  const blob = new Blob([content], {type});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+
+  a.href = url;
+  a.download = filename;
+  a.click();
+
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 function clearAll() {
- if(confirm("Delete ALL expense records? Download a backup first.")) {
-  expenses=[];
-  save();
- }
+  if (confirm("Delete ALL expense records? Download a backup first.")) {
+    expenses = [];
+    save();
+  }
+}
+
+// PWA installation
+let deferredPrompt = null;
+
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  deferredPrompt = event;
+
+  const button = document.getElementById("installButton");
+  button.hidden = false;
+
+  document.getElementById("installStatus").textContent =
+    "Your app is ready to install!";
+});
+
+async function installApp() {
+  if (!deferredPrompt) {
+    document.getElementById("installStatus").textContent =
+      "Open Chrome menu and select Install app or Add to Home screen.";
+    return;
+  }
+
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+
+  document.getElementById("installButton").hidden = true;
+}
+
+window.addEventListener("appinstalled", () => {
+  document.getElementById("installStatus").textContent =
+    "My Money Tracker has been installed!";
+  document.getElementById("installButton").hidden = true;
+});
+
+// Offline support
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .catch(error => console.error(
+        "Service worker registration failed:", error
+      ));
+  });
 }
 
 document.getElementById("date").value =
- new Date().toLocaleDateString("en-CA");
+  [
+    new Date().getFullYear(),
+    String(new Date().getMonth()+1).padStart(2,"0"),
+    String(new Date().getDate()).padStart(2,"0")
+  ].join("-");
+
 render();
 </script>
+
 </body>
 </html>
